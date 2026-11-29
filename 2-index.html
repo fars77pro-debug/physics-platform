@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منصة أ. محسن أبو عرب للفيزياء</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--card:#141b34;--card2:#1b2447;--ink:#eef1ff;--mut:#9aa6d1;--acc:#ffb020;--acc2:#4cc9f0;--ok:#35d49a;--bad:#ff5c7a;--r:18px}
+*{box-sizing:border-box;margin:0}
+body{font-family:Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:5;background:#0b1020ee;backdrop-filter:blur(8px);border-bottom:1px solid #ffffff14}
+.nav{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 18px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;display:flex;gap:8px;align-items:center}
+.logo i{width:30px;height:30px;border-radius:50%;border:3px solid var(--acc);display:inline-block;position:relative}
+.logo i:after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--acc2)}
+.nav nav{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap}
+.nav nav a{padding:7px 14px;border-radius:99px;color:var(--mut);font-weight:500}
+.nav nav a.on,.nav nav a:hover{background:var(--card2);color:var(--ink)}
+main{max-width:1100px;margin:auto;padding:22px 18px 60px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center;padding:34px 0}
+.hero h1{font-size:clamp(30px,5vw,50px);line-height:1.25;font-weight:800}
+.hero h1 b{color:var(--acc)}
+.hero p{color:var(--mut);font-size:18px;margin:14px 0 22px}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;background:var(--acc);color:#1b1300;padding:12px 24px;border-radius:99px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #ffffff33}
+.btn.sm{padding:7px 16px;font-size:14px}
+.orbit{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#4cc9f033,transparent 65%);position:relative;max-width:360px;margin:auto;width:100%}
+.orbit span{position:absolute;inset:0;border:2px dashed #ffffff33;border-radius:50%;animation:sp 18s linear infinite}
+.orbit span:nth-child(2){inset:16%;animation-duration:11s;animation-direction:reverse}
+.orbit span:nth-child(3){inset:32%;animation-duration:7s}
+.orbit span:before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;border-radius:50%;background:var(--acc)}
+.orbit span:nth-child(2):before{background:var(--acc2)}
+.orbit em{position:absolute;inset:42%;border-radius:50%;background:var(--acc);box-shadow:0 0 40px var(--acc)}
+@keyframes sp{to{transform:rotate(360deg)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 36px}
+.stat{background:var(--card);border-radius:var(--r);padding:18px;text-align:center}
+.stat b{display:block;font-size:30px;color:var(--acc2)}
+.stat small{color:var(--mut)}
+h2{font-size:26px;margin:30px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border-radius:var(--r);padding:20px;border:1px solid #ffffff10}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{color:var(--mut);font-size:15px}
+.tag{display:inline-block;background:#ffb02022;color:var(--acc);padding:2px 12px;border-radius:99px;font-size:13px;font-weight:700;margin-bottom:10px}
+.bar{height:8px;background:#ffffff14;border-radius:9px;overflow:hidden;margin:12px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--ok))}
+.course{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+.player{aspect-ratio:16/9;background:#000;border-radius:var(--r);overflow:hidden}
+.player iframe{width:100%;height:100%;border:0}
+.lessons{background:var(--card);border-radius:var(--r);padding:10px}
+.les{display:flex;gap:10px;align-items:center;width:100%;text-align:start;background:none;border:0;color:inherit;font:inherit;padding:11px 12px;border-radius:12px;cursor:pointer}
+.les:hover,.les.on{background:var(--card2)}
+.les .n{width:28px;height:28px;border-radius:50%;background:#ffffff14;display:grid;place-items:center;font-size:13px;flex:none}
+.les.done .n{background:var(--ok);color:#06281b}
+.q{background:var(--card);border-radius:var(--r);padding:20px;margin-bottom:14px}
+.opt{display:block;padding:11px 14px;border:1px solid #ffffff22;border-radius:12px;margin-top:8px;cursor:pointer}
+.opt.sel{border-color:var(--acc2);background:#4cc9f01a}
+.opt.right{border-color:var(--ok);background:#35d49a22}
+.opt.wrong{border-color:var(--bad);background:#ff5c7a22}
+input,select,textarea{font:inherit;width:100%;padding:11px 14px;border-radius:12px;border:1px solid #ffffff2a;background:var(--card2);color:var(--ink);margin:6px 0 12px}
+label{font-weight:500;color:var(--mut);font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--r);overflow:hidden}
+td,th{padding:12px 14px;text-align:start;border-bottom:1px solid #ffffff12}
+th{color:var(--mut);font-weight:500;font-size:14px}
+.box{max-width:430px;margin:30px auto;background:var(--card);padding:26px;border-radius:var(--r)}
+.note{background:#ffb02018;border:1px solid #ffb02044;color:#ffd78a;padding:10px 14px;border-radius:12px;font-size:14px;margin-bottom:16px}
+.res{font-size:44px;font-weight:800;color:var(--acc)}
+footer{border-top:1px solid #ffffff14;text-align:center;color:var(--mut);padding:26px 18px;font-size:15px}
+footer b{color:var(--acc)}
+@media(max-width:760px){.hero,.course{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.orbit{max-width:220px}.nav nav{margin:0;width:100%}}
+
+body.light{--bg:#f4f6fc;--card:#fff;--card2:#e9eefb;--ink:#101735;--mut:#56608a}
+body.light header{background:#f4f6fcee}
+body.light .card,body.light .q{border-color:#0000001a}
+.tg{border:0;background:var(--card2);color:var(--ink);width:44px;height:26px;border-radius:99px;cursor:pointer;position:relative;padding:0}
+.tg:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:var(--acc);transition:.2s}
+body.light .tg:after{inset-inline-start:21px}
+.srch{width:150px;margin:0;padding:6px 14px;border-radius:99px}
+.avatar{width:min(320px,80%);aspect-ratio:.85;margin:auto;border-radius:200px 200px 24px 24px;background:linear-gradient(160deg,var(--acc2),#3a3fd8);display:grid;place-items:end center;position:relative;overflow:hidden}
+.avatar:before{content:"";position:absolute;width:46%;aspect-ratio:1;border-radius:50%;background:#ffffffcc;top:20%}
+.avatar:after{content:"";position:absolute;width:82%;height:42%;border-radius:50% 50% 0 0;background:#ffffffcc;bottom:0}
+.avatar small{position:absolute;bottom:12px;z-index:2;background:#0b1020cc;color:#fff;padding:3px 12px;border-radius:99px;font-size:12px}
+.why{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.why div{display:flex;gap:14px;background:var(--card);padding:16px;border-radius:var(--r);align-items:center}
+.why b.n{width:40px;height:40px;border-radius:12px;background:var(--acc);color:#1b1300;display:grid;place-items:center;flex:none;font-size:18px}
+.why small{color:var(--mut);display:block}
+.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gr{background:linear-gradient(150deg,var(--card2),var(--card));border-radius:var(--r);padding:22px;text-align:center;border:1px solid #ffffff12}
+.gr b{font-size:46px;color:var(--acc);display:block;line-height:1.1}
+.hon{display:flex;gap:14px;overflow:auto;padding-bottom:6px}
+.hon div{min-width:150px;background:var(--card);border-radius:var(--r);padding:16px;text-align:center}
+.hon i{width:56px;height:56px;border-radius:50%;background:var(--card2);display:grid;place-items:center;margin:0 auto 8px;font-style:normal;font-size:22px;color:var(--acc)}
+.fab{position:fixed;bottom:18px;inset-inline-start:18px;width:52px;height:52px;border-radius:50%;background:var(--acc2);color:#04202b;display:grid;place-items:center;font-size:22px;box-shadow:0 6px 20px #0006;z-index:9}
+@media(max-width:760px){.grades{grid-template-columns:1fr}.srch{width:110px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="logo" href="#/"><i></i>أ. محسن أبو عرب</a>
+<nav id="nav"></nav><input class="srch" id="sr" placeholder="ابحث في الموقع" oninput="search(this.value)"><button class="tg" aria-label="الوضع" onclick="document.body.classList.toggle('light');db.set('light',document.body.classList.contains('light'))"></button></div></header>
+<main id="app"></main>
+<a class="fab" href="#/support" title="الدعم الفني">?</a>
+<footer>منصة أ. محسن أبو عرب للفيزياء · تصميم وتطوير: <b>فارس موسى</b></footer>
+<script>
+// ---------- data ----------
+const COURSES=[
+ {id:'c1',grade:'الصف الأول الثانوي',title:'ميكانيكا الحركة من الصفر',desc:'القياس والحركة في خط مستقيم والقوة، بتبسيط وأمثلة من حياتك.',lessons:['مقدمة: إزاي تذاكر فيزياء','القياس والوحدات','السرعة والعجلة','قوانين نيوتن للحركة','مراجعة الباب الأول']},
+ {id:'c2',grade:'الصف الثاني الثانوي',title:'الكهرباء والمغناطيسية',desc:'التيار الكهربي وقانون أوم والدوائر والمجال المغناطيسي خطوة خطوة.',lessons:['التيار والجهد والمقاومة','قانون أوم','توصيل المقاومات','المجال المغناطيسي','مراجعة الباب']},
+ {id:'c3',grade:'الصف الثالث الثانوي',title:'الفيزياء الحديثة والمراجعة النهائية',desc:'ازدواجية الموجة والجسيم، الليزر، وحل تجميعات امتحانات السنين اللي فاتت.',lessons:['الفيزياء الحديثة: نظرة عامة','تأثير كومبتون وفوتوكهربي','الليزر','حل نماذج امتحانات','ليلة الامتحان']}
+];
+const VIDEO='https://www.youtube.com/embed/ZM8ECpBuQYE'; // placeholder demo video
+const QUIZ=[
+ {q:'وحدة قياس القوة في النظام الدولي هي:',o:['جول','نيوتن','واط','باسكال'],a:1},
+ {q:'جسم كتلته 2 كجم تؤثر عليه قوة 10 نيوتن. عجلته تساوي:',o:['5 م/ث²','20 م/ث²','0.2 م/ث²','12 م/ث²'],a:0},
+ {q:'وفق قانون أوم، إذا زاد الجهد مع ثبوت المقاومة فإن التيار:',o:['يقل','يثبت','يزيد','ينعدم'],a:2},
+ {q:'السرعة المنتظمة معناها أن العجلة:',o:['ثابتة وتساوي 9.8','تساوي صفر','تزيد مع الزمن','سالبة'],a:1}
+];
+// ---------- storage (demo: browser only) ----------
+const db={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
+const user=()=>db.get('user',null);
+const prog=()=>db.get('prog',{});
+const results=()=>db.get('res',[]);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// ---------- views ----------
+function nav(r){
+ const u=user();
+ const items=[['#/','الرئيسية'],['#/courses','الكورسات'],['#/exam','الامتحان'],['#/dash','لوحتي'],['#/honor','لوحة الشرف'],['#/admin','المدرس']];
+ $('#nav').innerHTML=items.map(([h,t])=>`<a href="${h}" class="${r===h.slice(1)?'on':''}">${t}</a>`).join('')+
+ (u?`<a href="#/logout">خروج (${esc(u.name.split(' ')[0])})</a>`:`<a href="#/login" class="on" style="background:var(--acc);color:#1b1300">دخول</a>`);
+}
+const home=()=>`
+<section class="hero"><div>
+<span class="tag">فيزياء الثانوية العامة</span>
+<h1>الفيزياء مش صعبة، <b>محتاجة بس طريقة صح</b></h1>
+<p>شرح مبسط، امتحانات بتصحيح فوري، ومتابعة لمستواك لحد ما توصل للدرجة اللي نفسك فيها مع أ. محسن أبو عرب.</p>
+<a class="btn" href="#/${user()?'courses':'login'}">ابدأ دلوقتي</a> <a class="btn ghost" href="#/courses">شوف الكورسات</a></div>
+<div class="avatar"><small>مكان صورة الأستاذ</small></div></section>
+<div class="stats"><div class="stat"><b>3</b><small>سنين دراسية</small></div><div class="stat"><b>+60</b><small>حصة مصورة</small></div><div class="stat"><b>+500</b><small>سؤال امتحان</small></div><div class="stat"><b>24/7</b><small>مراجعة في أي وقت</small></div></div>
+<h2>الكورسات المقترحة</h2>${courseGrid()}<p><a class="btn ghost sm" href="#/courses" style="margin-top:14px">شوف كل الكورسات</a></p>
+<h2>ليه منصة أ. محسن؟</h2><div class="why">${[['فيديوهات شرح تفصيلي','لكل درس بأسلوب سهل'],['تجارب عملية','تتشاف وتتطبق خطوة بخطوة'],['امتحانات بعد كل حصة','علشان تقيس مستواك'],['تقارير أداء شهرية','تتابع بيها تطورك'],['نظام جوائز','للمجتهدين والمتفوقين'],['دعم مستمر','اسأل أي وقت']].map((x,i)=>`<div><b class="n">${i+1}</b><span><b>${x[0]}</b><small>${x[1]}</small></span></div>`).join('')}</div>
+<h2>كل السنين الدراسية</h2><div class="grades">${COURSES.map((c,i)=>`<a class="gr" href="#/courses"><b>${['١','٢','٣'][i]}</b>${c.grade}<br><small style="color:var(--mut)">الدخول لجميع الكورسات</small></a>`).join('')}</div>
+<h2>لوحة الشرف</h2><p style="color:var(--mut);margin-bottom:12px">أسماء تجريبية لحد ما تتحط أسماء الأوائل الحقيقيين.</p><div class="hon">${['أحمد س.','منة ع.','يوسف م.','سلمى ه.','كريم ن.'].map((n,i)=>`<div><i>${i+1}</i><b>${n}</b><br><small style="color:var(--mut)">${50-i}/50</small></div>`).join('')}</div>`;
+function courseGrid(){
+ const p=prog();
+ return `<div class="grid">`+COURSES.map(c=>{
+  const d=c.lessons.filter((_,i)=>p[c.id+i]).length,pc=Math.round(d/c.lessons.length*100);
+  return `<a class="card" href="#/course/${c.id}"><span class="tag">${c.grade}</span><h3>${c.title}</h3><p>${c.desc}</p><div class="bar"><i style="width:${pc}%"></i></div><small style="color:var(--mut)">${d} من ${c.lessons.length} حصص</small></a>`}).join('')+`</div>`;
+}
+const courses=()=>`<h2>الكورسات</h2>`+courseGrid();
+function course(id,li=0){
+ const c=COURSES.find(x=>x.id===id);if(!c)return'<p>الكورس مش موجود</p>';
+ if(!user())return gate();
+ const p=prog();
+ return `<span class="tag">${c.grade}</span><h2 style="margin-top:0">${c.title}</h2>
+ <div class="course"><div><div class="player"><iframe src="${VIDEO}" allowfullscreen title="فيديو"></iframe></div>
+ <h3 style="margin:14px 0 4px">${c.lessons[li]}</h3><p style="color:var(--mut)">الفيديو هنا تجريبي لحد ما يترفع شرح الأستاذ.</p>
+ <button class="btn sm" style="margin-top:10px" onclick="mark('${c.id}',${li})">${p[c.id+li]?'✓ خلصت الحصة':'علّم إني خلصت الحصة'}</button>
+ <h3 style="margin:24px 0 6px">اسأل المدرس</h3><form onsubmit="ask(event,'${c.id}',${li})"><textarea rows="2" placeholder="اكتب سؤالك عن الحصة..." required></textarea><button class="btn sm">أرسل السؤال</button></form></div>
+ <div class="lessons">${c.lessons.map((l,i)=>`<button class="les ${i===li?'on':''} ${p[c.id+i]?'done':''}" onclick="location.hash='#/course/${c.id}/${i}'"><span class="n">${p[c.id+i]?'✓':i+1}</span>${l}</button>`).join('')}</div></div>`;
+}
+function exam(){
+ if(!user())return gate();
+ return `<h2>امتحان تجريبي: ميكانيكا وكهرباء</h2><div id="quiz">`+QUIZ.map((q,i)=>`<div class="q"><b>${i+1}. ${q.q}</b>`+q.o.map((o,j)=>`<label class="opt" data-q="${i}" data-o="${j}"><input type="radio" name="q${i}" value="${j}" style="display:none;width:auto" onchange="pick(this)">${o}</label>`).join('')+`</div>`).join('')+`</div><button class="btn" onclick="grade()">صحّح الامتحان</button><div id="out"></div>`;
+}
+window.pick=el=>{const q=el.name;document.querySelectorAll(`[data-q="${q.slice(1)}"]`).forEach(l=>l.classList.remove('sel'));el.parentElement.classList.add('sel')};
+window.grade=()=>{let s=0;QUIZ.forEach((q,i)=>{const sel=document.querySelector(`input[name=q${i}]:checked`);document.querySelectorAll(`[data-q="${i}"]`).forEach((l,j)=>{if(j===q.a)l.classList.add('right');else if(sel&&+sel.value===j)l.classList.add('wrong')});if(sel&&+sel.value===q.a)s++});
+ const r=results();r.push({t:'امتحان تجريبي',s,n:QUIZ.length,d:new Date().toLocaleDateString('ar-EG')});db.set('res',r);
+ $('#out').innerHTML=`<div class="q" style="margin-top:16px;text-align:center"><div class="res">${s} / ${QUIZ.length}</div><p>${s===QUIZ.length?'ممتاز! مستواك عالي':s>=QUIZ.length/2?'كويس، راجع الأسئلة الغلط':'محتاج مراجعة، ارجع للحصص وحاول تاني'}</p></div>`;};
+function dash(){
+ const u=user();if(!u)return gate();
+ const p=prog(),r=results(),tot=COURSES.reduce((a,c)=>a+c.lessons.length,0),done=Object.keys(p).filter(k=>p[k]).length;
+ return `<h2>أهلاً يا ${esc(u.name)}</h2><div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><b>${done}/${tot}</b><small>حصص مكتملة</small></div><div class="stat"><b>${r.length}</b><small>امتحانات</small></div><div class="stat"><b>${r.length?Math.round(r.reduce((a,x)=>a+x.s/x.n,0)/r.length*100)+'%':'-'}</b><small>متوسط الدرجات</small></div></div>
+ <h2>آخر النتائج</h2>${r.length?`<table><tr><th>الامتحان</th><th>الدرجة</th><th>التاريخ</th></tr>${r.slice(-6).reverse().map(x=>`<tr><td>${x.t}</td><td>${x.s}/${x.n}</td><td>${x.d}</td></tr>`).join('')}</table>`:'<p style="color:var(--mut)">لسه ما دخلتش امتحان.</p>'}`;
+}
+function admin(){
+ const codes=db.get('codes',['PHY-2027-A1','PHY-2027-B2']),qs=db.get('asks',[]);
+ return `<h2>لوحة المدرس <span class="tag">نسخة تجريبية</span></h2><div class="note">في النسخة الأولى البيانات بتتخزن على الجهاز بس. في المرحلة الجاية هتتوصل بقاعدة بيانات وتسجيل دخول للمدرس.</div>
+ <div class="grid"><div class="card"><h3>أكواد الاشتراك</h3><p id="codes">${codes.map(c=>`<code>${c}</code>`).join('<br>')}</p><button class="btn sm" style="margin-top:12px" onclick="newCode()">إنشاء كود جديد</button></div>
+ <div class="card"><h3>أسئلة الطلاب (${qs.length})</h3>${qs.length?qs.slice(-5).reverse().map(a=>`<p style="margin-top:8px">• ${esc(a)}</p>`).join(''):'<p>مفيش أسئلة لسه.</p>'}</div>
+ <div class="card"><h3>الكورسات</h3><p>${COURSES.length} كورسات، ${COURSES.reduce((a,c)=>a+c.lessons.length,0)} حصة</p></div></div>`;
+}
+window.newCode=()=>{const c=db.get('codes',['PHY-2027-A1','PHY-2027-B2']);c.push('PHY-'+Math.random().toString(36).slice(2,8).toUpperCase());db.set('codes',c);route()};
+const gate=()=>`<div class="box" style="text-align:center"><h3>سجّل دخولك الأول</h3><p style="color:var(--mut);margin:8px 0 16px">لازم حساب عشان تشوف الحصص والامتحانات.</p><a class="btn" href="#/login">تسجيل الدخول</a></div>`;
+const support=()=>`<div class="box"><h2 style="margin-top:0">الدعم الفني</h2><p style="color:var(--mut)">اكتب مشكلتك وهنرد عليك في أقرب وقت.</p><form onsubmit="ask(event);return false"><textarea rows=3 required></textarea><button class="btn">إرسال</button></form></div>`;
+const honorPage=()=>`<h2>لوحة الشرف</h2>`+home().match(/<div class="hon">.*?<\/div><\/div>/s)[0];
+const login=(reg)=>`<form class="box" onsubmit="doLogin(event)"><h2 style="margin-top:0">${reg?'حساب جديد':'أهلاً تاني! جاهز للمذاكرة؟'}</h2><label>الاسم</label><input id="nm" required placeholder="اسمك"><label>رقم الموبايل</label><input id="ph" required inputmode="numeric" placeholder="01xxxxxxxxx"><label>الصف</label><select id="gr">${COURSES.map(c=>`<option>${c.grade}</option>`).join('')}</select><label>كود الاشتراك</label><input id="cd" placeholder="مثال: PHY-2027-A1"><button class="btn" style="width:100%">دخول</button></form>`;
+window.doLogin=e=>{e.preventDefault();db.set('user',{name:$('#nm').value,phone:$('#ph').value,grade:$('#gr').value});location.hash='#/dash'};
+window.mark=(c,i)=>{const p=prog();p[c+i]=!p[c+i];db.set('prog',p);route()};
+window.ask=(e,c,i)=>{e.preventDefault();const t=e.target.querySelector('textarea');const a=db.get('asks',[]);a.push(t.value);db.set('asks',a);t.value='';e.target.querySelector('button').textContent='✓ اتبعت'};
+function route(){
+ const h=location.hash.slice(1)||'/';const [,a,b,c]=h.split('/');let html;
+ if(h==='/logout'){localStorage.removeItem('user');location.hash='#/';return}
+ if(h==='/')html=home();else if(a==='courses')html=courses();else if(a==='course')html=course(b,+(c||0));else if(a==='exam')html=exam();else if(a==='dash')html=dash();else if(a==='admin')html=admin();else if(a==='login')html=login();else if(a==='register')html=login(true);else if(a==='support')html=support();else if(a==='honor')html=honorPage();else html=home();
+ nav('/'+(a||''));$('#app').innerHTML=html;window.scrollTo(0,0);
+}
+window.search=v=>{v=v.trim();if(!v)return;const c=COURSES.find(c=>(c.title+c.grade+c.lessons.join(' ')).includes(v));if(c)location.hash='#/course/'+c.id};
+if(db.get('light',false))document.body.classList.add('light');
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
